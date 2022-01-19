@@ -5,7 +5,7 @@
 1. 부모없이 자식이 존재할 수 없으므로 항상 Cascade는 부모에서 자식 방향으로 설정
 1. 부모 쪽에 mappedBy/orphanRemoval 설정
 1. 부모 쪽에 addSomething(), removeSomething()과 같은 헬퍼 메서드를 통해 양방향 연결 관계를 동기화
-1. 자식 쪽에서 equals()와 hashCode()를 재정의 필요하며, Lombok을 통한 구현보다 id가 할당되는 경우 hashCode() 값이 바뀌기 때문에 hashCode()는 항상 고정된 값을 반환하고 equals()의 경우 객체의 유형과 기본키를 비교하고 널이면 false를 반환하도록 구현. @NaturalId 또는 데이터베이스에 구애받지 않는 UUID 그리고 두 함수를 재정의하는 것이 좋음[The best way to implement equals, hashCode, and toString with JPA and Hibernate](https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/)
+1. 자식 쪽에서 equals()와 hashCode()를 재정의 필요하며, Lombok을 통한 구현보다 id가 할당되는 경우 hashCode() 값이 바뀌기 때문에 hashCode()는 항상 고정된 값을 반환하고 equals()의 경우 객체의 유형과 기본키를 비교하고 널이면 false를 반환하도록 구현. @NaturalId 또는 데이터베이스에 구애받지 않는 UUID 그리고 두 함수를 재정의하는 것이 좋음([The best way to implement equals, hashCode, and toString with JPA and Hibernate](https://vladmihalcea.com/the-best-way-to-implement-equals-hashcode-and-tostring-with-jpa-and-hibernate/))
 1. @OneToMany은 FetchTYpe.LAZY가 기본값이지만, @ManyToOne은 EAGER이므로 자식 쪽에서도 FetchTYpe.LAZY 설정
 1. 별도의 SQL 문이나 LazyInitializationException 그리고 순환 참조를 피하기 위해 toString()을 재정의할 때 기본 속성들만 포함
 1. 잠재적 혼란/실수 등을 초래할 수 있어 조인 컬럼명을 구체화하기 위한 @JoinColumn 사용
