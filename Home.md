@@ -2,7 +2,7 @@
 
 ### :package: Table of Contents
 
-- [ ] Chapter 1. Associations
+- [X] [Chapter 1. Associations](Chapter-1.-Associations)
 - [ ] Chapter 2. Entities
 - [ ] Chapter 3. Fetching
 - [ ] Chapter 4. Batching
