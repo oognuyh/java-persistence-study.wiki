@@ -1,7 +1,4 @@
-# Chapter 1. Associations
-
-<details>
-<summary>Item 1: How to Effectively Shape the @OneToMany Association</summary>
+## Item 1: How to Effectively Shape the @OneToMany Association
 
 1. 외래키를 통해 참조하는 쪽이 자식 참조되는 쪽이 부모  
 1. 일반적으로 단방향 관계가 쿼리하는 것이 양방향보다 어렵기 때문에 큰 애플리케이션에서는 양방향 관계를 선호([Hibernate docs](http://docs.jboss.org/hibernate/core/3.3/reference/en/html/best-practices.html))
@@ -13,10 +10,8 @@
 1. 별도의 SQL 문이나 LazyInitializationException 그리고 순환 참조를 피하기 위해 toString()을 재정의할 때 기본 속성들만 포함
 1. 잠재적 혼란/실수 등을 초래할 수 있어 조인 컬럼명을 구체화하기 위한 @JoinColumn 사용
 
-</details>
 
-<details>
-<summary>Item 2: Why You Should Avoid the Unidirectional @OneToMany Association</summary>
+## Item 2: Why You Should Avoid the Unidirectional @OneToMany Association
 
 1. 단방향 연결일 경우 각각의 외래키를 포함한 연결 테이블을 따로 생성하여 양방향 연결보다 더 많은 메모리를 소비
 1. 연결 테이블을 따로 생성할 경우 연결 테이블에 추가/삭제하는 하위 엔터티 개수의 추가적인 쿼리가 실행
@@ -25,10 +20,8 @@
 1. 단방향 연결에서 @OrderColumn을 사용하면 연결 테이블에서 모든 관계를 지우는 방식을 사용하지 않지만, 수정문이 필요
 1. 단방향 연결에서 @JoinColumn을 사용하면 기존에 비해 성능을 올릴 수는 있지만, 마찬가지로 수정문이 필요
 
-</details>
 
-<details>
-<summary>Item 3: How Efficient Is the Unidirectional @ManyToOne</summary>
+## Item 3: How Efficient Is the Unidirectional @ManyToOne
 
 1. 단방향 연결일 경우 각각의 외래키를 포함한 연결 테이블을 따로 생성하여 양방향 연결보다 더 많은 메모리를 소비
 1. 연결 테이블을 따로 생성할 경우 연결 테이블에 추가/삭제하는 하위 엔터티 개수의 추가적인 쿼리가 실행
@@ -37,10 +30,8 @@
 1. 단방향 연결에서 @OrderColumn을 사용하면 연결 테이블에서 모든 관계를 지우는 방식을 사용하지 않지만, 수정문이 필요
 1. 단방향 연결에서 @JoinColumn을 사용하면 기존에 비해 성능을 올릴 수는 있지만, 마찬가지로 수정문이 필요
 
-</details>
 
-<details>
-<summary>Item 4: How to Effectively Shape the @ManyToMany Association</summary>
+## Item 4: How to Effectively Shape the @ManyToMany Association
 
 1. 양방향 @ManyToMany는 두 개체가 서로 부모가 될 수 있고 두 외래키가 연결 테이블에 존재
 1. 두 개체 중에서 관계의 주인을 정해 변화를 전파. 반대 쪽은 mappedBy를 추가
@@ -53,19 +44,15 @@
 1. 별도 SQL 문, 순환 참조 등을 피하기 위해 toString() 재정의 시 주의 필요
 1. @ManyToMany 두 양방향 @OneToMany로 대체될 수 있음
 
-</details>
 
-<details>
-<summary>Item 5: Why Set Is Better than List in @ManyToMany</summary>
+## Item 5: Why Set Is Better than List in @ManyToMany
 
 1. List를 사용할 경우 개체 삭제 시 관련된 개체 모두 삭제 후 재삽입하는 반면, Set을 사용하면 단일 삭제문이 실행
 1. 데이터를 가져올 때 주어진 컬럼을 통해 정렬하는 @OrderBy와 여분의 컬럼을 사용해 영구적으로 정렬하는 @OrderColumn을 통해 정렬 가능
 1. 정렬이 필요한 경우, 하이버네이트가 LinkedHashSet을 통해 정렬된 데이터를 보존하므로 완전한 일관성을 위해 HashSet보다 LinkedHashSet을 사용
 
-</details>
 
-<details>
-<summary>Item 6: Why and When to Avoid Removing Child Entities with CascadeType.Remove and orphanRemoval=true</summary>
+## Item 6: Why and When to Avoid Removing Child Entities with CascadeType.Remove and orphanRemoval=true
 
 1. 참조되는 쪽을 삭제하는 경우 CascadeType.REMOVE 또는 orphanRemoval=true가 존재하면 참조하는 쪽에 자동적으로 전파한다는 점에서 동일
 1. CascadeType.REMOVE 여부 상관없이 orphanRemoval=true를 통해 관계를 끊으면 삭제문을 통해 연관 개체를 자동적으로 삭제하고 false인 경우는 수정문을 실행. 관계를 끊는 것을 삭제로 보지 않기 때문에 참조하는 개체없이 존재할 수 없는 개체를 삭제할 때 true가 유용
@@ -116,10 +103,8 @@
         하나의 Parent 삭제문과 하나의 연관된 자식 개체 삭제문이 실행
     > 모든 개체를 삭제하는 가장 효율적인 방법은 Bulk Operation을 실행하는 deleteAllInBatch()
 
-</details>
 
-<details>
-<summary>Item 7: How to Fetch Associations via JPA Entity</summary>
+## Item 7: How to Fetch Associations via JPA Entity
 
 1. Entity graphs는 지연 로딩 예외와 N + 1 문제를 해결하기 위해 JPA 2.1부터 등장. 단일 선택문으로 로드되어야 할 연관된 개체들을 상세화
 1. 동일 개체에 다중, 체인 형식, 서브 그래프로 복잡한 관계도 정의할 수 있음. 또한, 글로벌하고 재사용 가능
@@ -192,10 +177,8 @@
 
     > 연관 관계를 같이 가져올 때 메모리 내에서 발생하는 페이징을 사용하면 성능 패널티 존재. 반면에, 오직 기본(@Basic) 속성이나 컬렉션이 아닌 연관 개체를 가져오면 LIMIT 또는 couterparts를 통해 데이터베이스에서 가져옴
 
-</details>
 
-<details>
-<summary>Item 8: How to Fetch Associations via Entity SubGraphs</summary>
+## Item 8: How to Fetch Associations via Entity SubGraphs
 
 1. Entity Graphs도 큰 트리 구조를 만들거나 필요없는 관계를 가져오는 등으로 성능 패널티가 발생하기 쉬움
 1. Sub-graphs는 주로 하위 개체도 다중으로 얽혀있는 복잡한 entity graphs를 만들도록 함
@@ -236,10 +219,8 @@
     Query Builder Mechanism, Specification, and JPQL과도 함께 사용할 수 있음
 1. EntityManager를 통한 정의
 
-</details>
 
-<details>
-<summary>Item 9: How to Handle Entity Graphs and Basic Attributes</summary>
+## Item 9: How to Handle Entity Graphs and Basic Attributes
 
 1. Entity Graph를 사용해 전체가 아닌 몇 가지 기본 속성들만 가져오는 것은 다음과 같은 작업이 필요
     1. Hibernate Bytecode Enhancement 활성화
@@ -269,19 +250,15 @@
     }
     ```
 
-</details>
 
-<details>
-<summary>Item 10: How to Filter Associations via a HibernateSpecific @Where Annotation</summary>
+## Item 10: How to Filter Associations via a HibernateSpecific @Where Annotation
 
 1. @Where을 사용하면 연관된 개체를 필터링해서 가져올 때 유용
 1. 개체를 가져오고 추가적인 조회문이 발생하기 때문에 JOIN FETCH WHERE 또는 @NamedEntityGraph 등이 아닌 연관된 개체까지 동시에 가져오지 않아도 되는 경우 사용
 1. 동시에 조회해야 하고 필터링도 필요하다면, JOIN FETCH WHERE을 사용하는 것이 좋음
 
-</details>
 
-<details>
-<summary>Item 11: How to Optimize Unidirectional/Bidirectional @OneToOne via @MapsId</summary>
+## Item 11: How to Optimize Unidirectional/Bidirectional @OneToOne via @MapsId
 
 1. 일반적인 단방향 @OneToOne은 부모 개체가 연관된 자식 개체를 불러올 때 자식 개체의 id를 알지 못하기 때문에 아래와 같은 JPQL을 실행시켜야 함. 또한, 하위 개체의 id를 모르기 때문에 Second Level Cache에 개체들이 존재해도 데이터베이스에 JPQL 쿼리를 요청. 해결책으로 @NaturalId 또는 쿼리 캐시에 의존하는 방법이 있긴 함
     ```
@@ -295,10 +272,9 @@
     1. 기본키를 공유하기 때문에 기본키와 외래키를 인덱싱할 필요가 없어 메모리 사용량을 줄임
 1. 하위 개체의 id는 Hibernate에 의해 설정되어 @GeneratedValue 등을 통해 설정할 필요 없음
 1. @MapsId는 @ManyToOne에도 적용될 수 있음
-</details>
 
-<details>
-<summary>Item 12: How to Validate that Only One Association Is Non-Null</summary>
+
+## Item 12: How to Validate that Only One Association Is Non-Null
 
 1. 한 개체가 많은 연관 개체를 가지고 있을 때, [Bean Validation](https://beanvalidation.org/2.0/)을 통해 application-level에서 하나의 연관 개체만 Null이 아니도록 하는 등 제약을 설정할 수 있음
     ```
@@ -337,5 +313,3 @@
                 END IF;
             END;
     ```
-
-</details>
