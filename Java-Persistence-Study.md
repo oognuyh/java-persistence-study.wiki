@@ -1,5 +1,3 @@
-# Java Persistence Study
-
 ### :package: Table of Contents
 
 - [X] [Chapter 1. Associations](Chapter-1.-Associations)
