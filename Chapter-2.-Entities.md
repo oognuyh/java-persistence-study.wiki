@@ -85,3 +85,27 @@
         수정할 수 없는 개체이기 때문에 오류없이 무시
     1. Delete  
         Second Level Cache에서 개체를 가지고 와서 Second Level Cache Hit Count 증가하고 Database와 Second Level Cache에서 삭제
+
+
+## Item 17: How to Clone Entities
+
+### :eyes: [View code](https://github.com/oognuyh/java-persistence-study/tree/master/chapter2/item13/src/main/java/com/oognuyh/item17)
+
+1. 개체를 복사하는 방법에는 직접, 생성자, 라이브러리, clone(), JSON, 그리고 직렬화 등 다양한 방법이 있음
+1. 연관 개체를 복사하는 방법을 제어하려면 생성자를 통해 구현하는 것이 완전하게 제어할 수 있음
+    1. 양방향 @ManyToMany 관계에서 개체를 복사하고 하위 개체는 연관 관계만 설정
+        ```
+        public Author(Author author) {
+            this.genre = author.getGenre();
+            books.addAll(author.getBooks());
+        }
+        ```
+        Author 삽입문, Book 수만큼 Join table에 삽입문이 실행
+    1. 개체와 더불어 하위 개체도 복사
+        ```
+        public Author(Author author) {
+            this.genre = author.getGenre();
+            author.getBooks.forEach(book -> addBook(new Book(book)));
+        }
+        ```
+        Author 삽입문, Book 수만큼 삽입문, 그리고 Join table에 대한 삽입문이 실행
