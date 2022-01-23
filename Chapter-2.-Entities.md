@@ -38,7 +38,7 @@
 
 ## Item 14: How to Populate a Child-Side Parent Association via a Hibernate-Specific Proxy
 
-### :eyes: [View code](https://github.com/oognuyh/java-persistence-study/tree/master/chapter2/item13/src/main/java/com/oognuyh/item14)
+### :eyes: [View code](https://github.com/oognuyh/java-persistence-study/tree/master/chapter2/item14/src/main/java/com/oognuyh/item14)
 
 1. findById() 또는 getById()로 id를 통해 개체를 가져올 수 있음
     1. findById()은 EntityManager#find()를 통해 개체를 불러오며, 이는 개체를 Persistence Context, Second Level Cache, or Database를 통해 선언된 개체 매핑과 같은 타입으로 리턴. 그러므로, 부모 개체를 찾는 조회문이 추가적으로 실행
@@ -49,7 +49,7 @@
 
 ## Item 15: : How to Use Java 8 Optional in Persistence Layer
 
-### :eyes: [View code](https://github.com/oognuyh/java-persistence-study/tree/master/chapter2/item13/src/main/java/com/oognuyh/item15)
+### :eyes: [View code](https://github.com/oognuyh/java-persistence-study/tree/master/chapter2/item15/src/main/java/com/oognuyh/item15)
 
 1. Entities
     1. Optional은 Serializable이 아니므로 Entity Field에 사용하지 않음
@@ -63,7 +63,7 @@
 
 ## Item 16: How to Write Immutable Entities
 
-### :eyes: [View code](https://github.com/oognuyh/java-persistence-study/tree/master/chapter2/item13/src/main/java/com/oognuyh/item16)
+### :eyes: [View code](https://github.com/oognuyh/java-persistence-study/tree/master/chapter2/item16/src/main/java/com/oognuyh/item16)
 
 1. Immutable Entity는 Second Level Cache에 분해된 상태 대신 entity reference로 저장되어 개체를 재구성하는 데 따른 성능 패널티를 예방할 수 있음
 1. @Immutable를 반드시 사용해야 하며, 어떠한 종류의 연관 간계를 포함하지 않고 hibernate.cache.use_reference_entries = true로 설정
@@ -89,7 +89,7 @@
 
 ## Item 17: How to Clone Entities
 
-### :eyes: [View code](https://github.com/oognuyh/java-persistence-study/tree/master/chapter2/item13/src/main/java/com/oognuyh/item17)
+### :eyes: [View code](https://github.com/oognuyh/java-persistence-study/tree/master/chapter2/item17/src/main/java/com/oognuyh/item17)
 
 1. 개체를 복사하는 방법에는 직접, 생성자, 라이브러리, clone(), JSON, 그리고 직렬화 등 다양한 방법이 있음
 1. 연관 개체를 복사하는 방법을 제어하려면 생성자를 통해 구현하는 것이 완전하게 제어할 수 있음
