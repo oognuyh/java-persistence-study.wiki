@@ -109,3 +109,13 @@
         }
         ```
         Author 삽입문, Book 수만큼 삽입문, 그리고 Join table에 대한 삽입문이 실행
+
+
+## Item 18: Why and How to Activate Dirty Tracking
+
+### :eyes: [View code](https://github.com/oognuyh/java-persistence-study/tree/master/chapter2/item18/src/main/java/com/oognuyh/item18)
+
+1. Dirty Checking은 영속성 컨텍스트 내의 개체 상태가 변화했을 때, save()를 실행하지 않아도 두 개의 스냅샷을 생성해서 비교하여 변경을 반영
+1. Hibernate는 개체이 한 속성만 변경되어도 모든 관리되는 개체를 스캔한다는 점에 유의
+1. Hibernate 5부터 Dirty Checking 메커니즘은 자체 속성의 변경 사항을 추적하는 Dirty Tracking 메커니즘에 의존
+1. Dirty Tracking 메커니즘은 개체 수가 많을 수록 더 나은 성능을 제공
