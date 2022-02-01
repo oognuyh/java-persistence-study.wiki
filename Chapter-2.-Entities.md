@@ -119,3 +119,14 @@
 1. Hibernate는 개체이 한 속성만 변경되어도 모든 관리되는 개체를 스캔한다는 점에 유의
 1. Hibernate 5부터 Dirty Checking 메커니즘은 자체 속성의 변경 사항을 추적하는 Dirty Tracking 메커니즘에 의존
 1. Dirty Tracking 메커니즘은 개체 수가 많을 수록 더 나은 성능을 제공
+
+
+## Item 19: How to Map a Boolean to a Yes/No
+
+### :eyes: [View code](https://github.com/oognuyh/java-persistence-study/tree/master/chapter2/item19/src/main/java/com/oognuyh/item19)
+
+
+
+## Item 20: The Best Way to Publish Domain Events from Aggregate Roots
+
+### :eyes: [View code](https://github.com/oognuyh/java-persistence-study/tree/master/chapter2/item20/src/main/java/com/oognuyh/item20)
